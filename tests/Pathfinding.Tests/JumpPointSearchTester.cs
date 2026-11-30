@@ -11,7 +11,7 @@ public class JumpPointSearchTester
     /// Runs the JPS sanity scenarios and returns a process status code.
     /// </summary>
     /// <returns>Zero if every scenario passes; otherwise, one.</returns>
-    public static int Main()
+    public static int RunAll()
     {
         // Each helper returns one failure for its scenario, allowing the rest to keep running.
         int failures = 0;
@@ -245,4 +245,11 @@ public class JumpPointSearchTester
                 throw new Exception($"Invalid step from {previous} to {current}.");
         }
     }
+}
+
+// Runs the sanity checks above as a normal test, so they show up in `dotnet test` and the Testing panel.
+public class JumpPointSearchSanityTests
+{
+    [Xunit.Fact]
+    public void AllScenariosPass() => Xunit.Assert.Equal(0, JumpPointSearchTester.RunAll());
 }

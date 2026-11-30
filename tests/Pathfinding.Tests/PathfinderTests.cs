@@ -2,7 +2,7 @@ using Pathfinding;
 using Xunit;
 
 // Tests every algorithm has to pass. Each algorithm gets a tiny class at the bottom of this file.
-// When JPS+ is ready, add:   public class JpsPlusTests : PathfinderTests { protected override IPathfinder Create() => new JpsPlus(); }
+// New algorithm? Add a tiny class like the ones at the bottom and it gets every test here.
 public abstract class PathfinderTests
 {
     protected abstract IPathfinder Create();
@@ -198,4 +198,9 @@ public class AStarTests : PathfinderTests
 public class JpsTests : PathfinderTests
 {
     protected override IPathfinder Create() => new Jps();
+}
+
+public class JpsPlusTests : PathfinderTests
+{
+    protected override IPathfinder Create() => new JpsPlus();
 }
